@@ -60,13 +60,12 @@ while True:
         cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
         alerts = analyzer.analyze(predictions)
-        # for alert in alerts:
-        #     if alert["type"] == "separation":
-        #         print("⚠ Gà tách đàn")
-        #
-        #     if alert["type"] == "stationary":
-        #         print("⚠ Gà đứng yên bất thường")
+        for alert in alerts:
+            if alert["type"] == "separation":
+                print("⚠ Gà tách đàn")
 
+            if alert["type"] == "stationary":
+                print("⚠ Gà đứng yên bất thường")
 
     cv2.imshow("Webcam", frame)
 
